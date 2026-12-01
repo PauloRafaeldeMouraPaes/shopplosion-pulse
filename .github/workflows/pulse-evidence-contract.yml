@@ -27,6 +27,8 @@ jobs:
         run: node scripts/test-html-article-content.mjs
       - name: Validate online conversation collectors and reading
         run: node scripts/test-social-conversation.mjs
+      - name: Validate Mercado Livre search trends
+        run: node scripts/test-mercadolivre-search.mjs
       - name: Validate condução dismissal/silence contract
         run: node scripts/validate-conducao-contract.js
       - name: Validate analysis publish/limits contract
