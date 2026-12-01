@@ -171,4 +171,23 @@ t("the reading names each layer and never passes another category off as general
   assert.ok(lines[2].startsWith("[E3] Outra categoria (" + S.category(other).label + "), não vale para"), lines[2]);
 });
 
+t("online against the market as a whole: separate columns, no category, the monthly series outside the table", () => {
+  const rows = S.channelCoverage(evidence);
+  assert.equal(rows.length, S.QUESTIONS.length);
+  for (const r of rows) {
+    for (const it of r.online.items) assert.ok(S.ONLINE_IDS.includes(it.id), `${it.id} is not an online item`);
+    for (const it of r.total.items) {
+      assert.ok(!S.ONLINE_IDS.includes(it.id), `${it.id} is online and cannot be in the market column`);
+      const e = evidence.find(x => String(x.id) === it.id);
+      assert.ok(!S.isCategoryEvidence(e), `${it.id} is category evidence`);
+      assert.notEqual(e.tipo, "ICVA: e-commerce e comércio físico");
+    }
+  }
+  const canal = rows.find(r => r.key === "canal");
+  assert.ok(canal.online.count >= 5, "the base has online channel evidence");
+  assert.equal(canal.online.level, "observado", "the strongest online evidence is panel purchase");
+  assert.ok(rows.find(r => r.key === "quem").online.count >= 1, "who buys online has evidence");
+  for (const id of S.ONLINE_IDS) assert.ok(evidence.some(e => String(e.id) === id), `${id} is in the public base`);
+});
+
 console.log(`shopper map: ${n} tests passed`);

@@ -249,6 +249,27 @@ test.describe('Shopper question map', () => {
     await expect(page.locator('#pv3-inspector')).toHaveClass(/open/);
   });
 
+  test('Hoje compares the online channel with physical retail: monthly series and, per question, online beside the market', async ({ page }) => {
+    await page.goto('/intelligence.html', { waitUntil: 'domcontentloaded' });
+    const section = page.locator('[data-channel-section]');
+    await expect(section).toBeVisible();
+    const last = await page.evaluate(() => window.PULSE_CHANNEL_SERIES.months.at(-1));
+    const fmt = (v) => (v > 0 ? '+' : '') + v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+    await expect(section.locator('.pv4-channel-kpis')).toContainText(fmt(last.ecommerce_nominal));
+    await expect(section.locator('.pv4-channel-kpis')).toContainText(fmt(last.fisico_nominal));
+    await expect(section.locator('svg.pv4-channel-chart path.online')).toHaveCount(1);
+    await expect(section).toContainText('Fonte: Cielo, ICVA');
+    const rows = await page.evaluate(() => window.PULSE_SHOPPER.channelCoverage(window.PULSE_EVIDENCE));
+    await expect(section.locator('[data-channel-question]')).toHaveCount(6);
+    for (const r of rows) {
+      const cells = section.locator(`[data-channel-question="${r.key}"] .pv4-shopper-cell`);
+      for (const [i, cell] of [[0, r.online], [1, r.total]]) {
+        if (!cell.count) await expect(cells.nth(i)).toContainText('Sem evidência na base');
+        else await expect(cells.nth(i).locator('[data-case-evidence]')).toHaveAttribute('data-case-evidence', cell.items[0].id);
+      }
+    }
+  });
+
   test('Investigação puts the evidence that speaks to the shopper question first and says so', async ({ page }) => {
     await page.goto('/ask.html', { waitUntil: 'domcontentloaded' });
     const ask = async (q) => { await page.locator('textarea:visible, input[type=text]:visible').first().fill(q); await page.locator('button:visible:has-text("Buscar evidências")').first().click(); };
