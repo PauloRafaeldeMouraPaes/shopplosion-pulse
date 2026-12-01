@@ -191,3 +191,24 @@ body .pv4-next small{color:var(--on-brand)}
    prefers-reduced-motion the global rule above removes the transition; the state change stays. */
 body.pv3-active button:not(:disabled):active,body.pv3-active .pv4-primary:active,body.pv3-active .pv4-secondary:active,body.pv3-active .pv4-next:active{transform:scale(.97);transition:transform 100ms ease-out}
 body.pv3-active button:not(:disabled),body.pv3-active .pv4-primary,body.pv3-active .pv4-secondary,body.pv3-active .pv4-next{transition:transform 100ms ease-out}
+/* Canal online x físico (Hoje) */
+.pv4-channel-series{display:grid;gap:var(--space-12);margin:var(--space-16) 0}
+.pv4-channel-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-12)}
+.pv4-channel-kpis div{display:grid;gap:2px;padding:var(--space-12);border:1px solid var(--line-1);border-radius:var(--radius-card);background:var(--surface-canvas)}
+.pv4-channel-kpis small{font-family:var(--font-mono);font-size:11px;line-height:14px;letter-spacing:.08em;color:var(--ink-3)}
+.pv4-channel-kpis b{font-size:20px;line-height:26px;color:var(--ink-1)}
+.pv4-channel-kpis span{font-size:12px;line-height:17px;color:var(--ink-2)}
+.pv4-channel-chart{width:100%;height:auto;max-height:240px}
+.pv4-channel-chart text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-3)}
+.pv4-channel-chart line.grid{stroke:var(--line-1);stroke-width:1}
+.pv4-channel-chart line.zero{stroke:var(--ink-3);stroke-width:1}
+.pv4-channel-chart path{fill:none;stroke-width:2}
+.pv4-channel-chart path.online{stroke:var(--brand-pulse)}
+.pv4-channel-chart path.fisico{stroke:var(--ink-3);stroke-dasharray:4 3}
+.pv4-channel-chart circle.online{fill:var(--brand-pulse)}
+.pv4-channel-legend{font-size:12px;line-height:17px;color:var(--ink-2);margin:0}
+.pv4-channel-legend span{display:inline-flex;align-items:center;gap:6px;margin-right:var(--space-12);font-weight:650;color:var(--ink-1)}
+.pv4-channel-legend span::before{content:"";width:16px;height:0;border-top:2px solid var(--brand-pulse)}
+.pv4-channel-legend span.fisico::before{border-top:2px dashed var(--ink-3)}
+.pv4-channel-source{font-size:11px!important;color:var(--ink-3)!important}
+@media (max-width:760px){.pv4-channel-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}

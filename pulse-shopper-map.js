@@ -27,6 +27,8 @@
   const LEVELS = { observado: 'compra observada em painel', declarado: 'declaração em pesquisa', mercado: 'indicador de mercado, não por shopper' };
   const LEVEL_ORDER = ['observado', 'declarado', 'mercado'];
   const CONTEXT_TYPES = ['IPCA', 'PMC'];
+  // Monthly series that write one evidence item per month are classified by their type (tipo), not by id.
+  const TYPE_MAP = { 'ICVA: e-commerce e comércio físico': { q: ['canal'], level: 'mercado' } };
   const MAP = {
     'kantar-chocolate-brasil-volume-q1-2025': { q: ['quanto', 'preco'], level: 'observado' },
     'kantar-chocolate-brasil-compras-pascoa-2024': { q: ['quanto', 'ocasiao'], level: 'observado' },
@@ -48,9 +50,9 @@
     'niq-full-view-2026-price': { q: ['preco', 'escolha'], level: 'declarado' },
     'niq-private-label-global': { q: ['escolha'], level: 'declarado' },
     'niq-ecommerce-2026': { q: ['canal'], level: 'declarado' },
-    'worldpanel-ecommerce-2025': { q: ['canal'], level: 'observado' },
+    'worldpanel-ecommerce-2025': { q: ['canal', 'quem'], level: 'observado' },
     'worldpanel-whatsapp-2025': { q: ['canal'], level: 'observado' },
-    'worldpanel-ecommerce-abastecimento-2026': { q: ['canal', 'ocasiao'], level: 'observado' },
+    'worldpanel-ecommerce-abastecimento-2026': { q: ['canal', 'ocasiao', 'quanto'], level: 'observado' },
     'niq-ecommerce-vendas-2026': { q: ['canal'], level: 'mercado' },
     'niq-ecommerce-motivos-2026': { q: ['canal', 'preco', 'escolha'], level: 'declarado' },
     'app-delivery-mercado-bebidas-2026': { q: ['canal', 'escolha'], level: 'mercado' },
@@ -88,7 +90,7 @@
     return (available.find(c => c.key === stored) || available[0] || CATEGORIES[0]).key;
   }
   function setActiveCategory(key) { if (!category(key)) return false; try { if (typeof localStorage !== 'undefined') localStorage.setItem(STORE_KEY, key); } catch (e) { /* storage is a convenience */ } return true; }
-  const entry = e => MAP[String(e && e.id)] || (e && CONTEXT_TYPES.includes(e.tipo) ? { q: [], level: 'mercado' } : null);
+  const entry = e => MAP[String(e && e.id)] || (e && TYPE_MAP[e.tipo]) || (e && CONTEXT_TYPES.includes(e.tipo) ? { q: [], level: 'mercado' } : null);
 
   /* Two layers per question: `general`, the shopper as a whole (evidence that is not about any registered category),
      and `category`, what is specific to the category read. Evidence of another registered category is in neither:
@@ -105,6 +107,27 @@
     return QUESTIONS.map(question => {
       const hit = rows.filter(x => x.m.q.includes(question.key));
       return { ...question, general: cell(hit.filter(x => !isCategoryEvidence(x.e))), category: cell(hit.filter(x => x.e.categoria === category)) };
+    });
+  }
+
+  /* Online channel against the market as a whole. Evidence about online buying (e-commerce, apps, WhatsApp, social
+     commerce) is in `online`; general shopper evidence that is not about online and not about a category is in
+     `total`, the market as a whole, which is almost all physical (online is about 2% of the FMCG occasions and
+     revenue in the base). Monthly channel series (ICVA) are read as a series, not in this table. */
+  const ONLINE_IDS = ['worldpanel-ecommerce-2025', 'worldpanel-whatsapp-2025', 'niq-ecommerce-2026', 'worldpanel-ecommerce-abastecimento-2026',
+    'niq-ecommerce-vendas-2026', 'niq-ecommerce-motivos-2026', 'app-delivery-mercado-bebidas-2026', 'octadesk-opinionbox-redes-compra-online-2026'];
+  const CHANNEL_SERIES_TYPES = ['ICVA: e-commerce e comércio físico'];
+  const isOnlineEvidence = e => ONLINE_IDS.includes(String(e && e.id));
+  function channelCoverage(evidence) {
+    const rows = (Array.isArray(evidence) ? evidence : []).filter(e => e && !CHANNEL_SERIES_TYPES.includes(e.tipo)).map(e => ({ e, m: entry(e) })).filter(x => x.m);
+    const cell = list => {
+      if (!list.length) return { count: 0, level: null, items: [] };
+      const items = list.slice().sort((a, b) => LEVEL_ORDER.indexOf(a.m.level) - LEVEL_ORDER.indexOf(b.m.level));
+      return { count: list.length, level: items[0].m.level, items: items.map(x => ({ id: String(x.e.id), level: x.m.level, period: String(x.e.periodo || ''), fato: String(x.e.fato || ''), fonte: String(x.e.fonte || '') })) };
+    };
+    return QUESTIONS.map(question => {
+      const hit = rows.filter(x => x.m.q.includes(question.key) && !isCategoryEvidence(x.e));
+      return { ...question, online: cell(hit.filter(x => isOnlineEvidence(x.e))), total: cell(hit.filter(x => !isOnlineEvidence(x.e))) };
     });
   }
 
@@ -160,5 +183,5 @@
     return { text, ordered: ordered.map(x => x.e) };
   }
 
-  return { QUESTIONS, CATEGORIES, isCategoryEvidence, LEVELS, LEVEL_ORDER, CONTEXT_TYPES, MAP, entry, coverage, classify, reading, category, categoriesIn, categoryOf, activeCategory, setActiveCategory };
+  return { QUESTIONS, CATEGORIES, isCategoryEvidence, LEVELS, LEVEL_ORDER, CONTEXT_TYPES, TYPE_MAP, MAP, ONLINE_IDS, isOnlineEvidence, channelCoverage, entry, coverage, classify, reading, category, categoriesIn, categoryOf, activeCategory, setActiveCategory };
 });

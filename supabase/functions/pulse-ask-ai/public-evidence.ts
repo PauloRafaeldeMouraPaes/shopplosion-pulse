@@ -1883,5 +1883,25 @@ export const PULSE_PUBLIC_EVIDENCE = [
     "fonte_primaria": "Meio & Mensagem: Brasileiros confiam mais em preço do que em influenciadores, 23/09/2025",
     "fato_verificado_na_fonte": "SIM: 67%, 48%, 61%, metade da geração Z, 15% dos baby boomers e 1.003 pessoas constam na reportagem de 23/09/2025",
     "alcance_para_pergunta": "CONTEXTUAL para o peso de preço, publicidade e influenciadores na decisão de compra por geração"
+  },
+  {
+    "id": "cielo-icva-canal-2026-10",
+    "categoria": "e-commerce",
+    "tipo": "ICVA: e-commerce e comércio físico",
+    "fato": "Em outubro de 2026, a receita nominal do e-commerce variou -0,5% e a do comércio físico 1,9% sobre o mesmo mês de 2025, no varejo ampliado medido pela Cielo.",
+    "contexto": "Índice Cielo do Varejo Ampliado (ICVA), relatório mensal público: 18 setores, de pequenos lojistas a grandes varejistas, com modelo que isola efeitos do mercado de credenciamento.",
+    "interpretacao": "No mês, o online cresceu abaixo do físico em receita nominal.",
+    "hipotese": "A diferença de ritmo entre os canais pode vir de preço, de mix de setores ou de migração de compras, e o índice sozinho não separa esses efeitos.",
+    "acao": "Comparar com o peso do online na categoria e com a série dos meses anteriores antes de atribuir a diferença ao shopper.",
+    "fonte": "Cielo: Índice Cielo do Varejo Ampliado (ICVA)",
+    "url": "https://www.cielo.com.br/inteligencia-de-dados/",
+    "periodo": "outubro de 2026 contra outubro de 2025; publicado em 30/11/2026",
+    "natureza": "Indicador de mercado: crescimento da receita nominal de vendas no e-commerce e no comércio físico do varejo ampliado",
+    "universo_observado": "Vendas de 18 setores do varejo ampliado capturadas pela Cielo, ajustadas por modelo estatístico para refletir o consumo no ponto de venda",
+    "representa": "Receita nominal: e-commerce -0,5% e comércio físico 1,9% sobre o mesmo mês do ano anterior",
+    "nao_representa": "Não representa bens de consumo massivo em particular, uma categoria ou marca, volume, nem quem compra; é receita nominal, sem desconto da inflação por canal",
+    "fonte_primaria": "Cielo: ICVA, relatório de outubro de 2026 (PDF público em https://www.cielo.com.br/docs/inteligencia-de-dados/2026/202610_ICVA.pdf)",
+    "fato_verificado_na_fonte": "SIM: e-commerce -0,5% e comércio físico 1,9% constam na página de resumo do relatório de outubro de 2026",
+    "alcance_para_pergunta": "CONTEXTUAL para o ritmo do canal online contra o físico no varejo como um todo; não mede uma categoria"
   }
 ] as const;
