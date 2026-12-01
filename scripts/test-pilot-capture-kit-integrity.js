@@ -159,7 +159,10 @@ for (const spec of supportingCsvs) {
     if (csv.headers.join(",") !== headers) errors.push(`${file}: columns differ from the first retail snapshot`);
     for (const [index, row] of csv.records.entries()) {
       if (!/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}Z)?$/.test(row.observed_at_utc || "")) errors.push(`${file}: row ${index + 2} observed_at_utc must be a UTC date or date-time`);
-      if (!/^\d+(\.\d+)?$/.test(row.observed_price_brl || "")) errors.push(`${file}: row ${index + 2} observed_price_brl must be a number`);
+      // A listing the page shows as unavailable displays no price; the row records that fact with a blank price,
+      // never an invented one. Every other row must carry the displayed price as a number.
+      const unavailable = row.availability_status === "out_of_stock";
+      if (!(unavailable && (row.observed_price_brl || "") === "") && !/^\d+(\.\d+)?$/.test(row.observed_price_brl || "")) errors.push(`${file}: row ${index + 2} observed_price_brl must be a number (blank only when availability_status is out_of_stock)`);
       if (row.review_status !== "preliminary" && row.review_status !== "accepted" && row.review_status !== "rejected") errors.push(`${file}: row ${index + 2} review_status must be preliminary, accepted or rejected`);
     }
   }
