@@ -5,10 +5,10 @@
   "functions": [
     {
       "slug": "pulse-ask-ai",
-      "version": 45,
+      "version": 46,
       "status": "ACTIVE",
       "verify_jwt": true,
-      "deployed_sha256": "78d4d997af36855c02033d26f30524a8a37a3e549fdd0d3b9f547f25bb411d36",
+      "deployed_sha256": "d71f90ac1bb69529ce8a541d6b9952e3b079caef013f3b0f1c61dbd40f342f41",
       "source_path": "supabase/functions/pulse-ask-ai/index.ts",
       "desired_verify_jwt": true,
       "deployment_drift": false,
@@ -67,27 +67,27 @@
     },
     {
       "slug": "pulse-intelligence-worker",
-      "version": 12,
+      "version": 13,
       "status": "ACTIVE",
       "verify_jwt": false,
-      "deployed_sha256": "157d40ca4584f976a675349eca14c75a6c751fea509fae6035c6a5e91e5fe01b",
+      "deployed_sha256": "5757d147d574528ffd77162e2bc9cc35ed95f26667699365bb5e0f9bc9638466",
       "source_path": "supabase/functions/pulse-intelligence-worker/index.ts",
       "auth": "internal_worker_token",
       "deployment_drift": false,
       "drift_reason": "",
-      "deployed_by": "pulse-supabase-signal-workers-deploy.yml run 46549342141 from 5462fc06 (2026-12-01)"
+      "deployed_by": "pulse-supabase-signal-workers-deploy.yml run 47235261875 from 329d9770 (2026-12-04)"
     },
     {
       "slug": "pulse-external-source-worker",
-      "version": 10,
+      "version": 11,
       "status": "ACTIVE",
       "verify_jwt": false,
-      "deployed_sha256": "0cbc0c6535222656994369c62db2ad0706eca9a4c411140fcde694b36b023044",
+      "deployed_sha256": "b25049be0746befffb84a48c90e2a264b45971a920531300bb06b623c4eb6975",
       "source_path": "supabase/functions/pulse-external-source-worker/index.ts",
       "auth": "internal_worker_token",
       "deployment_drift": false,
       "drift_reason": "",
-      "deployed_by": "pulse-supabase-signal-workers-deploy.yml run 46549342141 from 5462fc06 (2026-12-01)",
+      "deployed_by": "pulse-supabase-signal-workers-deploy.yml run 47235261875 from 329d9770 (2026-12-04)",
       "source_files": [
         "supabase/functions/pulse-external-source-worker/index.ts",
         "supabase/functions/pulse-external-source-worker/extract.mjs",
@@ -97,10 +97,10 @@
     },
     {
       "slug": "pulse-external-signal-worker",
-      "version": 22,
+      "version": 23,
       "status": "ACTIVE",
       "verify_jwt": false,
-      "deployed_sha256": "4cfa86ba8cfad8b1e58796f07d1a0d63a0d2e49e7db72c46642bb0f456a26053",
+      "deployed_sha256": "e1c881872525a07669dd27c0d58003b125f29fbecc2dcb976869774b812e6485",
       "source_path": "supabase/functions/pulse-external-signal-worker/index.ts",
       "auth": "internal_worker_token",
       "source_files": [
@@ -109,14 +109,14 @@
       ],
       "deployment_drift": false,
       "drift_reason": "",
-      "deployed_by": "pulse-supabase-signal-workers-deploy.yml run 46549342141 from 5462fc06 (2026-12-01)"
+      "deployed_by": "pulse-supabase-signal-workers-deploy.yml run 47235261875 from 329d9770 (2026-12-04)"
     },
     {
       "slug": "pulse-external-deterministic-backstop",
-      "version": 19,
+      "version": 20,
       "status": "ACTIVE",
       "verify_jwt": false,
-      "deployed_sha256": "58b1d7e0521c2559f10ce08b5dd8ff3bdee9a87b49def703c3153da297e7747f",
+      "deployed_sha256": "58822857060f10e0f05bb2952c4a5afd956899ec9c30d42f8b7a24c684ebaf49",
       "source_path": "supabase/functions/pulse-external-deterministic-backstop/index.ts",
       "auth": "internal_worker_token",
       "source_files": [
@@ -127,7 +127,7 @@
       ],
       "deployment_drift": false,
       "drift_reason": "",
-      "deployed_by": "pulse-supabase-signal-workers-deploy.yml run 46549342141 from 5462fc06 (2026-12-01)"
+      "deployed_by": "pulse-supabase-signal-workers-deploy.yml run 47235261875 from 329d9770 (2026-12-04)"
     },
     {
       "slug": "pulse-index-bootstrap",
