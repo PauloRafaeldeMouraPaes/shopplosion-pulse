@@ -1903,5 +1903,25 @@ export const PULSE_PUBLIC_EVIDENCE = [
     "fonte_primaria": "Cielo: ICVA, relatório de outubro de 2026 (PDF público em https://www.cielo.com.br/docs/inteligencia-de-dados/2026/202610_ICVA.pdf)",
     "fato_verificado_na_fonte": "SIM: e-commerce -0,5% e comércio físico 1,9% constam na página de resumo do relatório de outubro de 2026",
     "alcance_para_pergunta": "CONTEXTUAL para o ritmo do canal online contra o físico no varejo como um todo; não mede uma categoria"
+  },
+  {
+    "id": "worldpanel-canais-abastecimento-2t2026",
+    "categoria": "shopper",
+    "tipo": "Consumer Insights 2026",
+    "fato": "No segundo trimestre de 2026, as missões de abastecimento responderam por 63,8% das unidades compradas em supermercados convencionais e por 78,6% no atacarejo, entre os dias 1º e 10 do mês. No mesmo período, o volume de unidades cresceu 8% nas farmácias e 89,9% no e-commerce (sem contar aplicativos).",
+    "contexto": "Worldpanel by Numerator, Consumer Insights 2026, painel de lares; segundo trimestre de 2026 ante o mesmo período de 2025.",
+    "interpretacao": "A compra grande do começo do mês continua concentrada no atacarejo e no supermercado, enquanto o e-commerce cresce em volume muito acima dos canais físicos, a partir de uma base pequena.",
+    "hipotese": "Categorias de abastecimento disputam a ida do começo do mês no atacarejo e no supermercado, e o online passa a competir por parte dessa missão.",
+    "acao": "Checar a presença e o preço da categoria no atacarejo e no supermercado no começo do mês, e acompanhar se a mesma missão migra para o online.",
+    "fonte": "Worldpanel by Numerator: Consumer Insights 2026 (Mercado&Consumo)",
+    "url": "https://mercadoeconsumo.com.br/17/09/2026/noticias-varejo/com-orcamento-apertado-brasileiro-reduz-frequencia-e-aumenta-volume-por-compra/",
+    "periodo": "segundo trimestre de 2026 ante o segundo trimestre de 2025; publicado em 17/09/2026",
+    "natureza": "Compra observada em painel de lares: peso das missões de abastecimento por canal físico e crescimento do volume de unidades por canal",
+    "universo_observado": "Painel de lares da Worldpanel by Numerator no Brasil (Consumer Insights 2026)",
+    "representa": "Missões de abastecimento com 63,8% das unidades nos supermercados convencionais e 78,6% no atacarejo entre os dias 1º e 10 do mês; volume de unidades +8% nas farmácias e +89,9% no e-commerce sem aplicativos",
+    "nao_representa": "Não representa a participação de cada canal no mercado, uma categoria ou marca, nem o crescimento do volume em supermercados e atacarejo; o texto não detalha a metodologia",
+    "fonte_primaria": "Mercado&Consumo: Com orçamento apertado, brasileiro reduz frequência e aumenta volume por compra, 17/09/2026, com dados do Consumer Insights 2026 da Worldpanel by Numerator",
+    "fato_verificado_na_fonte": "SIM: 63,8%, 78,6%, dias 1º a 10, 8% nas farmácias e 89,9% no e-commerce sem aplicativos constam na reportagem de 17/09/2026",
+    "alcance_para_pergunta": "DIRETO para o peso do abastecimento nos canais físicos e o ritmo do e-commerce contra a farmácia; não mede uma categoria"
   }
 ] as const;

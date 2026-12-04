@@ -60,6 +60,11 @@ function stripLeadIn(quote, sourceTitle) {
       if (q[k] === " " && q.startsWith(q.slice(0, k), k + 1) && keep(q.slice(k + 1))) { q = q.slice(k + 1); changed = true; break; }
     }
   }
+  // Text of audio and summary players that some news pages put before the story ("1.0x Veja o resumo da notícia").
+  for (const ui of [/^\d(?:[.,]\d+)?x\s+/, /^(?:veja o resumo da not[ií]cia|resumo da not[ií]cia|ou[cç]a a not[ií]cia|ouvir a not[ií]cia|ouvir not[ií]cia)\s+/i]) {
+    const m = q.match(ui);
+    if (m && keep(q.slice(m[0].length))) q = q.slice(m[0].length);
+  }
   const head = String(sourceTitle || "").split(/\s+[-|\u2013]\s+/)[0].trim();
   if (head.length >= 20 && q.startsWith(head + " ") && keep(q.slice(head.length + 1).trim())) q = q.slice(head.length + 1).trim();
   return q;

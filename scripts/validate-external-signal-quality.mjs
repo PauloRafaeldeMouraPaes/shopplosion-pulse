@@ -189,6 +189,14 @@ assert.equal(quality.isRelevantSignal({ confidence: 0.65, text: "Lançamentos pa
   assert.ok(content.includes(c[0].evidence[0].quote), "the quote stays verbatim in the source");
   const long = "O consumo de refrigerante sem açúcar cresceu 13 vezes mais do que o das versões regulares entre 2024 e 2026, contribuindo com 83% para o crescimento dos não alcoólicos no período analisado pela consultoria.";
   const t = quality.deterministicCandidates({ id: "long", title: "x", content: long }, ["refrigerante"])[0].title;
+  // 2026-12-03: player text before the story is not part of the quote or the title.
+  {
+    const story = "Consumo de bebidas não alcoólicas fora de casa cresceu 32% em CRP no último ano, superando o mercado geral.";
+    const page = `1.0x Veja o resumo da notícia ${story} O refrigerante segue líder.`;
+    const c = quality.deterministicCandidates({ id: "player", title: "x", content: page }, ["nao alcoolic", "refrigerante"])[0];
+    assert.equal(c.title, story, c.title);
+    assert.ok(page.includes(c.evidence[0].quote));
+  }
   // Identity stays the pre-2026-11-25 title, so signals already stored (and dismissed) keep their key.
   const two = "Em 2024, foram produzidas 805 mil toneladas de chocolates no país. O número subiu para 814 mil toneladas no ano passado.";
   const kept = quality.deterministicCandidates({ id: "two", title: "x", content: two }, ["chocolate"])[0];

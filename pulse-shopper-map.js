@@ -57,6 +57,7 @@
     'niq-ecommerce-motivos-2026': { q: ['canal', 'preco', 'escolha'], level: 'declarado' },
     'app-delivery-mercado-bebidas-2026': { q: ['canal', 'escolha'], level: 'mercado' },
     'octadesk-opinionbox-redes-compra-online-2026': { q: ['canal', 'escolha'], level: 'declarado' },
+    'worldpanel-canais-abastecimento-2t2026': { q: ['canal', 'ocasiao'], level: 'observado' },
     'brain-preco-influenciadores-2025': { q: ['escolha', 'preco', 'quem'], level: 'declarado' },
     'kantar-copa-2026': { q: ['ocasiao'], level: 'declarado' },
     'niq-polarization-brazil': { q: ['preco'], level: 'mercado' },
