@@ -7,21 +7,22 @@
  "rules": "auto-rule v1",
  "baseline": {
   "state": "started",
-  "weeks_with_capture": 5,
+  "weeks_with_capture": 6,
   "weeks_required": 4,
   "weeks": [
    "2026-11-09",
    "2026-11-16",
    "2026-11-23",
    "2026-11-30",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-14"
   ]
  },
  "trends_slots": {
   "captured/accepted": 9
  },
  "review_decisions": {
-  "preliminary_only": 33,
+  "preliminary_only": 38,
   "context_only": 8,
   "consolidated": 1
  },
@@ -119,69 +120,85 @@
      "captured": 7,
      "not_captured": []
     }
+   },
+   {
+    "capture_date": "2026-12-14",
+    "week_of": "2026-12-14",
+    "observations": 10783,
+    "ean": 566,
+    "stores": 1000,
+    "municipalities": [
+     "MACEIO"
+    ],
+    "median_unit_price_brl": 7.99,
+    "terms": {
+     "requested": 7,
+     "captured": 7,
+     "not_captured": []
+    }
    }
   ],
   "latest_top_ean_by_stores": [
    {
     "gtin": "7891000248768",
     "description": "CHOC NESTLE KITKAT 4",
-    "stores": 338,
+    "stores": 331,
     "median_unit_price_brl": 5,
     "min_unit_price_brl": 3.49,
-    "max_unit_price_brl": 9.99
+    "max_unit_price_brl": 8.89
    },
    {
     "gtin": "78912359",
     "description": "BATON AO LEITE 16G",
-    "stores": 316,
-    "median_unit_price_brl": 2.29,
-    "min_unit_price_brl": 1.67,
+    "stores": 324,
+    "median_unit_price_brl": 2.3,
+    "min_unit_price_brl": 0.5,
     "max_unit_price_brl": 3.99
    },
    {
     "gtin": "7891000462300",
     "description": "CHOCOLATE CHOKITO 32G",
-    "stores": 297,
+    "stores": 306,
     "median_unit_price_brl": 4,
-    "min_unit_price_brl": 2.45,
+    "min_unit_price_brl": 0.97,
     "max_unit_price_brl": 10
    },
    {
     "gtin": "7891000460207",
     "description": "CHOC PRESTIGIO 33G",
-    "stores": 292,
-    "median_unit_price_brl": 4.25,
+    "stores": 295,
+    "median_unit_price_brl": 4.09,
     "min_unit_price_brl": 1.99,
-    "max_unit_price_brl": 6.79
+    "max_unit_price_brl": 6.9
    },
    {
     "gtin": "78939318",
     "description": "BOMBOM OURO BRANCO 20G",
-    "stores": 256,
+    "stores": 273,
     "median_unit_price_brl": 1.99,
-    "min_unit_price_brl": 1.05,
+    "min_unit_price_brl": 1.25,
     "max_unit_price_brl": 4
    },
    {
     "gtin": "78939301",
     "description": "BOMBOM SONHO DE VALSA 20G",
-    "stores": 222,
+    "stores": 233,
     "median_unit_price_brl": 1.99,
-    "min_unit_price_brl": 1.05,
+    "min_unit_price_brl": 1.19,
     "max_unit_price_brl": 4
    },
    {
     "gtin": "7891008414127",
     "description": "BOMB SERENATA DE AMOR 16,5G UND",
-    "stores": 207,
-    "median_unit_price_brl": 1.69,
+    "stores": 220,
+    "median_unit_price_brl": 1.79,
     "min_unit_price_brl": 0.79,
     "max_unit_price_brl": 3.99
    },
    {
     "gtin": "7891008123975",
-    "description": "TABLETE AO LEITE 80G GAROTO",
-    "stores": 176,
+    "description": "CHOC GAROTO AO LEITE 80G",
+    "stores": 181,
     "median_unit_price_brl": 9.99,
     "min_unit_price_brl": 5.89,
     "max_unit_price_brl": 14.99
@@ -189,34 +206,34 @@
    {
     "gtin": "7891000464908",
     "description": "CHOC CHARGE 40G",
-    "stores": 165,
+    "stores": 169,
     "median_unit_price_brl": 4,
-    "min_unit_price_brl": 1.49,
+    "min_unit_price_brl": 1,
     "max_unit_price_brl": 6.9
-   },
-   {
-    "gtin": "78948150",
-    "description": "BOMBOM LACTA OREO",
-    "stores": 165,
-    "median_unit_price_brl": 2,
-    "min_unit_price_brl": 1.15,
-    "max_unit_price_brl": 3.99
-   },
-   {
-    "gtin": "7891000410707",
-    "description": "CHOC ALPINO NESTLE 80G",
-    "stores": 160,
-    "median_unit_price_brl": 11.49,
-    "min_unit_price_brl": 4.99,
-    "max_unit_price_brl": 16.89
    },
    {
     "gtin": "7891000457092",
     "description": "BOMBOM GAROTO SORTIDOS 220G",
-    "stores": 160,
-    "median_unit_price_brl": 14.99,
-    "min_unit_price_brl": 9.99,
-    "max_unit_price_brl": 29.99
+    "stores": 166,
+    "median_unit_price_brl": 15,
+    "min_unit_price_brl": 9.7,
+    "max_unit_price_brl": 25.5
+   },
+   {
+    "gtin": "7891000410707",
+    "description": "CHOC ALPINO NESTLE 80G",
+    "stores": 163,
+    "median_unit_price_brl": 11.49,
+    "min_unit_price_brl": 7.99,
+    "max_unit_price_brl": 16.89
+   },
+   {
+    "gtin": "7891000369098",
+    "description": "TABLETE CLASSIC AO LEITE 80G NESTLE",
+    "stores": 161,
+    "median_unit_price_brl": 10.99,
+    "min_unit_price_brl": 1.94,
+    "max_unit_price_brl": 16.99
    }
   ]
  },
