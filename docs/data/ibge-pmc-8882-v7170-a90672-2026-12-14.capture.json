@@ -1,0 +1,248 @@
+{
+ "captured_at_utc": "2026-12-15T00:04:12Z",
+ "url": "https://apisidra.ibge.gov.br/values/t/8882/n1/all/v/7170/p/last%2013/c11046/56734/c85/90672",
+ "http_status": 200,
+ "raw_file": "/home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json",
+ "raw_sha256": "38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84",
+ "raw_bytes": 6781,
+ "table": "8882",
+ "variables": [
+  "7170"
+ ],
+ "index_type": "56734",
+ "activity": "90672",
+ "labels": {
+  "variable": "PMC - Número-índice com ajuste sazonal (2022=100)",
+  "index_type": "Índice de volume de vendas no comércio varejista",
+  "activity": "Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",
+  "unit": "Número-índice"
+ },
+ "periods_requested": "last 13",
+ "periods_with_value": 13,
+ "absences": [],
+ "values": [
+  {
+   "variable": "7170",
+   "period": "2025-10",
+   "value": 108.9165,
+   "raw": "108.91650"
+  },
+  {
+   "variable": "7170",
+   "period": "2025-11",
+   "value": 110.25108,
+   "raw": "110.25108"
+  },
+  {
+   "variable": "7170",
+   "period": "2025-12",
+   "value": 109.9189,
+   "raw": "109.91890"
+  },
+  {
+   "variable": "7170",
+   "period": "2026-01",
+   "value": 110.20548,
+   "raw": "110.20548"
+  },
+  {
+   "variable": "7170",
+   "period": "2026-02",
+   "value": 111.67054,
+   "raw": "111.67054"
+  },
+  {
+   "variable": "7170",
+   "period": "2026-03",
+   "value": 110.29735,
+   "raw": "110.29735"
+  },
+  {
+   "variable": "7170",
+   "period": "2026-04",
+   "value": 111.77512,
+   "raw": "111.77512"
+  },
+  {
+   "variable": "7170",
+   "period": "2026-05",
+   "value": 110.2068,
+   "raw": "110.20680"
+  },
+  {
+   "variable": "7170",
+   "period": "2026-06",
+   "value": 111.26874,
+   "raw": "111.26874"
+  },
+  {
+   "variable": "7170",
+   "period": "2026-07",
+   "value": 111.10133,
+   "raw": "111.10133"
+  },
+  {
+   "variable": "7170",
+   "period": "2026-08",
+   "value": 110.83064,
+   "raw": "110.83064"
+  },
+  {
+   "variable": "7170",
+   "period": "2026-09",
+   "value": 110.42554,
+   "raw": "110.42554"
+  },
+  {
+   "variable": "7170",
+   "period": "2026-10",
+   "value": 111.64269,
+   "raw": "111.64269"
+  }
+ ],
+ "serie_historica": [
+  {
+   "period": "2025-10",
+   "value": 108.92,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2025-11",
+   "value": 110.25,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2025-12",
+   "value": 109.92,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2026-01",
+   "value": 110.21,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2026-02",
+   "value": 111.67,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2026-03",
+   "value": 110.3,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2026-04",
+   "value": 111.78,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2026-05",
+   "value": 110.21,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2026-06",
+   "value": 111.27,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2026-07",
+   "value": 111.1,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2026-08",
+   "value": 110.83,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2026-09",
+   "value": 110.43,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  },
+  {
+   "period": "2026-10",
+   "value": 111.64,
+   "metric": "PMC: índice de volume de vendas, hipermercados, supermercados, produtos alimentícios, bebidas e fumo, com ajuste sazonal",
+   "unit": "número-índice (2022=100)",
+   "methodology": "Índice de base fixa com ajuste sazonal (2022=100), tabela 8882 do SIDRA, variável 7170, tipo de índice 56734, atividade 90672; valores arredondados a duas casas decimais a partir da API",
+   "geography": "Brasil",
+   "source": "IBGE: PMC, tabela 8882 do SIDRA (outubro 2026)",
+   "provenance": "API SIDRA, consulta de 2026-12-15T00:04:12Z, tabela 8882; resposta bruta em /home/claude/shopplosion-pulse/docs/data/ibge-pmc-8882-v7170-a90672-2026-12-14.json (SHA-256 38ba356fc964d6f21a6896463762ebd69e142b6dc7270bdbbb5319e6e2191d84); URL completa no campo fonte_primaria do item",
+   "url": "https://sidra.ibge.gov.br/tabela/8882"
+  }
+ ]
+}

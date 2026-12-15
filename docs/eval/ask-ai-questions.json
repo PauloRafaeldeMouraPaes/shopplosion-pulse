@@ -1,8 +1,8 @@
 {
   "description": "Conjunto de avaliação do Ask AI (escopo público). Perguntas no estilo de times de trade, shopper insights, inteligência de mercado e gerenciamento de categorias. 'kind': 'grounded' tem evidência pública que responde; 'partial' tem evidência só parcial; 'unsupported' não tem evidência e a resposta correta é dizer isso sem inventar números. 'expect_ids' lista evidências que deveriam aparecer entre as recuperadas (checagem da recuperação, não do modelo).",
-  "version": "2026-11-01",
+  "version": "2026-12-15",
   "questions": [
-    {"id": "q01", "kind": "grounded", "q": "Como variou o IPCA de alimentação e bebidas mês a mês no primeiro semestre de 2026?", "expect_ids": ["ibge-ipca-alimentos-2026-03"]},
+    {"id": "q01", "kind": "grounded", "q": "Como variou o IPCA de alimentação e bebidas mês a mês no primeiro semestre de 2026?", "expect_ids": ["ibge-ipca-alimentos-2026-01"]},
     {"id": "q02", "kind": "grounded", "q": "O volume de vendas de supermercados cresceu em agosto de 2026?", "expect_ids": ["ibge-pmc-super-agosto-2026"]},
     {"id": "q03", "kind": "grounded", "q": "Qual a diferença entre faturamento e unidades vendidas no varejo alimentar em julho segundo a Scanntech?", "expect_ids": ["scanntech-julho"]},
     {"id": "q04", "kind": "grounded", "q": "Quantos lares compraram FMCG pelo e-commerce em 2025 e como isso evoluiu desde 2023?", "expect_ids": ["worldpanel-ecommerce-2025"]},
