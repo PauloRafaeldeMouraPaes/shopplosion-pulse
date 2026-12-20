@@ -178,6 +178,14 @@
       "pdf_url": "https://www.cielo.com.br/docs/inteligencia-de-dados/2026/202610_ICVA.pdf",
       "pdf_sha256": "ad9cf9a2d725a9d9cbcaf37395ebd4dc95e6baf5679d554ee8186cc5da7804e4",
       "captured_at": "2026-12-01T01:03:37+00:00"
+    },
+    {
+      "month": "2026-11",
+      "ecommerce_nominal": 11.2,
+      "fisico_nominal": -1.4,
+      "pdf_url": "https://www.cielo.com.br/docs/inteligencia-de-dados/2026/202611_ICVA.pdf",
+      "pdf_sha256": "89943007d41176714e63e8aa236ca11688568d6a549364069d634f58d2db4f22",
+      "captured_at": "2026-12-20T01:13:44+00:00"
     }
   ]
 }
