@@ -3,3 +3,5 @@
 2026-12-08 00:25 [shopplosion-pulse] session start: task-observer skill not installed (hook notice: plugin task-observer@one-skill-to-rule-them-all missing); Session Start Protocol not run; scheduled weekly cycle
 2026-12-14 23:55 [shopplosion-pulse] session start: task-observer skill not installed (hook notice: plugin task-observer@one-skill-to-rule-them-all missing); Session Start Protocol not run; scheduled weekly cycle
 2026-12-20 01:12 [shopplosion-pulse] session start: task-observer skill not installed (skill listing and .claude/skills on disk show only find-skills); Session Start Protocol not run; interactive session
+2026-12-19 22:29 [shopplosion-pulse] session start: 1 storage=ok 2 scan=files 0 parsed 0 3 review=last never, marker absent 6 staged=none 7 log=0 entries 4 stamp=not compared (no activation file named); 4-5 appended by the session
+2026-12-19 22:29 [shopplosion-pulse] session start 4-5: activation=CLAUDE.md block updated from v3.11.0 to v3.15.0 at the user's request, skill pinned in .claude/skills/task-observer concurrency=ok (one file per observation)

@@ -4,9 +4,12 @@
 root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 OBS_WORKSPACE="$root/.task-observer"
 s=$(ls -d "$HOME"/.claude/plugins/cache/one-skill-to-rule-them-all/task-observer/*/skills/task-observer 2>/dev/null | sort -V | tail -1)
+# Fallback: the copy pinned in the repository (.claude/skills/task-observer), for
+# sessions that do not load the project plugins (cloud sessions started outside the repo).
+if [ -z "$s" ] || [ ! -f "$s/SKILL.md" ]; then s="$root/.claude/skills/task-observer"; fi
 d="$OBS_WORKSPACE/skill-observations"
 if [ -z "$s" ] || [ ! -f "$s/SKILL.md" ] || [ ! -f "$s/scripts/new-observation.sh" ]; then
-  msg="task-observer is NOT INSTALLED (plugin task-observer@one-skill-to-rule-them-all missing): tell the user in your first reply and offer to install it. Do not invoke it and do not offer a review."
+  msg="task-observer is NOT INSTALLED (plugin task-observer@one-skill-to-rule-them-all missing and no copy in .claude/skills/task-observer): tell the user in your first reply and offer to install it. Do not invoke it and do not offer a review."
   msg=$(printf '%s' "$msg" | sed 's/\\/\\\\/g; s/"/\\"/g' | tr -d '\000-\037')
   printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$msg"; exit 0
 fi

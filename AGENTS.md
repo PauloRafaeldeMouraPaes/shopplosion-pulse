@@ -44,7 +44,7 @@ Do not claim that subagents, worktrees, local commands, browser tests or local f
 
 ## Installed agent tooling (project scope, `.claude/settings.json`)
 
-- Plugins: `superpowers@anthropic-plugin-directory`, `impeccable@impeccable` (design skill; its hooks run a checksum-verified engine on edits and at turn end), `task-observer@one-skill-to-rule-them-all` (activation block in `CLAUDE.md`, session-start hook in `.claude/hooks/`, workspace `.task-observer/`).
+- Plugins: `superpowers@anthropic-plugin-directory`, `impeccable@impeccable` (design skill; its hooks run a checksum-verified engine on edits and at turn end), `task-observer@one-skill-to-rule-them-all` (activation block in `CLAUDE.md`, session-start hook in `.claude/hooks/`, workspace `.task-observer/`). A reviewed copy of the skill is pinned in `.claude/skills/task-observer` (rebelytics/one-skill-to-rule-them-all, commit bd8c7987728da405f5129de8c07b943f68155fc8, version 3.15.4, CC-BY-4.0) so sessions that do not load the project plugins still resolve it; the hook falls back to it. To update it, copy `skills/task-observer` from a reviewed newer commit and change the commit here.
 - Skill: `.claude/skills/find-skills` (Vercel skills CLI, pinned in `skills-lock.json`). Install new skills at project scope and review them before committing; they run with full agent permissions.
 - Not installed: claude-mem (requires account sign-in, a paid trial or plan usage, and sends tool activity to an observer model; conflicts with the no-cost and no-secrets rules). Persistent memory for this project stays in the claude.ai project docs and this file.
 
