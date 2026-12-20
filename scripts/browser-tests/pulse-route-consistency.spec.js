@@ -109,6 +109,19 @@ test.describe('Pulse canonical route shell', () => {
     await expect(page.locator('.pv4-inspector')).toContainText('HIPÓTESE');
   });
 
+  test('Inspector reuses one panel across open and close cycles', async ({ page }) => {
+    await page.goto('/index.html#overview', { waitUntil: 'commit' });
+    const cards = page.locator('#pv3-signals .pv4-evidence');
+    await cards.first().waitFor({ state: 'visible', timeout: 10000 });
+    for (let i = 0; i < 3; i++) {
+      await cards.nth(i).locator('.pv4-inspect').click();
+      await expect(page.locator('#pv3-inspector')).toHaveClass(/open/);
+      await page.locator('#pv3-inspector .pv4-inspector-head button').click();
+      await expect(page.locator('#pv3-inspector')).not.toHaveClass(/open/);
+    }
+    await expect(page.locator('.pv4-inspector')).toHaveCount(1);
+  });
+
   test('rail navigation uses a single smooth route transition', async ({ page }) => {
     await page.goto('/index.html?v=20260921.15#overview', { waitUntil: 'commit' });
     await page.locator('.pv4-rail').waitFor({ state: 'visible', timeout: 10000 });
