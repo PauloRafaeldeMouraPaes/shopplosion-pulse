@@ -67,10 +67,10 @@
     },
     {
       "slug": "pulse-intelligence-worker",
-      "version": 13,
+      "version": 14,
       "status": "ACTIVE",
       "verify_jwt": false,
-      "deployed_sha256": "5757d147d574528ffd77162e2bc9cc35ed95f26667699365bb5e0f9bc9638466",
+      "deployed_sha256": "53897d51b4f1dd46e298b920e32898824a450701a5ee3f5f558c91215d4005be",
       "source_path": "supabase/functions/pulse-intelligence-worker/index.ts",
       "auth": "internal_worker_token",
       "deployment_drift": false,
@@ -79,10 +79,10 @@
     },
     {
       "slug": "pulse-external-source-worker",
-      "version": 11,
+      "version": 12,
       "status": "ACTIVE",
       "verify_jwt": false,
-      "deployed_sha256": "b25049be0746befffb84a48c90e2a264b45971a920531300bb06b623c4eb6975",
+      "deployed_sha256": "670f0c64cc585174e46f0f5cfa2343d5eb05191614c81b7607432c8e498eca3f",
       "source_path": "supabase/functions/pulse-external-source-worker/index.ts",
       "auth": "internal_worker_token",
       "deployment_drift": false,
@@ -97,10 +97,10 @@
     },
     {
       "slug": "pulse-external-signal-worker",
-      "version": 23,
+      "version": 24,
       "status": "ACTIVE",
       "verify_jwt": false,
-      "deployed_sha256": "e1c881872525a07669dd27c0d58003b125f29fbecc2dcb976869774b812e6485",
+      "deployed_sha256": "66eb8783f2bce70a2be015fbfab74df8a7f301e75026929e90aba1e68d136531",
       "source_path": "supabase/functions/pulse-external-signal-worker/index.ts",
       "auth": "internal_worker_token",
       "source_files": [
@@ -113,10 +113,10 @@
     },
     {
       "slug": "pulse-external-deterministic-backstop",
-      "version": 20,
+      "version": 21,
       "status": "ACTIVE",
       "verify_jwt": false,
-      "deployed_sha256": "58822857060f10e0f05bb2952c4a5afd956899ec9c30d42f8b7a24c684ebaf49",
+      "deployed_sha256": "876c8996bfa43d5c747f7f6ff7bccadd4bdd07fd7d2d012d823fe6b14e160868",
       "source_path": "supabase/functions/pulse-external-deterministic-backstop/index.ts",
       "auth": "internal_worker_token",
       "source_files": [
