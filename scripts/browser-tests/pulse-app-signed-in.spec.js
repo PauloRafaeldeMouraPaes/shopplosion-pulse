@@ -241,6 +241,8 @@ test.describe('Shopper question map', () => {
           await expect(cells.nth(i)).toContainText(new RegExp(levels[cell.level], 'i'));
           await expect(cells.nth(i)).toContainText(cell.count + ' evidência(s)');
           await expect(cells.nth(i).locator('[data-case-evidence]')).toHaveAttribute('data-case-evidence', cell.items[0].id);
+          const fact = await page.evaluate((id) => (window.PULSE_EVIDENCE.find((e) => String(e.id) === id) || {}).fato, cell.items[0].id);
+          await expect(cells.nth(i).locator('.pv4-shopper-fact')).toHaveText(fact);
         }
       }
     }

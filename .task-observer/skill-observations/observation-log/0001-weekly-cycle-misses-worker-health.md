@@ -1,7 +1,7 @@
 ---
 id: 1
 title: "Weekly autonomous cycle does not check that production scheduled workers are succeeding"
-status: open
+status: actioned
 type: internal
 skill: []
 proposes_skill: []
@@ -11,8 +11,8 @@ area: "weekly cycle health checks"
 date: 2026-12-21
 session_context: "defect sweep requested by the owner; found every Supabase worker returning HTTP 403 since 2026-12-18"
 parked_until:
-resolved:
-resolution:
+resolved: 2026-12-29
+resolution: "Daily read-only scheduled task trig_0141BNmRBf8pEAsGZahCWdn6 (Pulse: saúde dos workers) with the Supabase connector checks net._http_response, fetch runs and cron run details and messages the owner only on failure; the weekly cycle has no Supabase connector, so the check lives in its own task"
 reference:
 commands_verified: "run: net._http_response latest rows show 403 internal_auth_failed; run: edge_logs show 1441 x 401 on /rest/v1/rpc/verify_pulse_internal_token in 24h; run: max(intelligence_source_fetch_runs.started_at) = 2026-12-18 18:00 UTC"
 next_actor: review

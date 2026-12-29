@@ -109,6 +109,14 @@ test.describe('Pulse canonical route shell', () => {
     await expect(page.locator('.pv4-inspector')).toContainText('HIPÓTESE');
   });
 
+  test('Universo counts and lists the whole public evidence base', async ({ page }) => {
+    await page.goto('/sources.html', { waitUntil: 'networkidle' });
+    const total = await page.evaluate(() => (window.PULSE_EVIDENCE || []).length);
+    expect(total).toBeGreaterThan(0);
+    await expect(page.locator('.pv4-at-a-glance b').first()).toHaveText(String(total));
+    await expect(page.locator('#pv3-signals .pv4-evidence')).toHaveCount(total);
+  });
+
   test('Inspector reuses one panel across open and close cycles', async ({ page }) => {
     await page.goto('/index.html#overview', { waitUntil: 'commit' });
     const cards = page.locator('#pv3-signals .pv4-evidence');

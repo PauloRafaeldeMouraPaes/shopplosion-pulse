@@ -48,3 +48,4 @@
 2026-12-25 08:50 [shopplosion-pulse] checkpoint: none logged; no user correction; incident: worker 401 refined to PGRST303 on the gateway-minted token (platform side, already covered by observation 0001 for detection; the fix is a dashboard upgrade by the owner, not a skill or methodology issue)
 2026-12-29 13:19 loaded task-observer — 0 open observations
 2026-12-29 13:20 [shopplosion-pulse] checkpoint: none logged; no user correction; incident: workers recovered on 2026-12-29 09:49 UTC after the PGRST303 outage (platform side, detection gap already in observation 0001); handoff doc docs/PULSE_PENDENCIAS.md added for Claude Code sessions
+2026-12-29 13:28 loaded task-observer — 0 open observations
