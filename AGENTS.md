@@ -48,6 +48,10 @@ Do not claim that subagents, worktrees, local commands, browser tests or local f
 - Skill: `.claude/skills/find-skills` (Vercel skills CLI, pinned in `skills-lock.json`). Install new skills at project scope and review them before committing; they run with full agent permissions.
 - Not installed: claude-mem (requires account sign-in, a paid trial or plan usage, and sends tool activity to an observer model; conflicts with the no-cost and no-secrets rules). Persistent memory for this project stays in the claude.ai project docs and this file.
 
+## Current state
+
+Open items, owner decisions and the last incidents are in `docs/PULSE_PENDENCIAS.md`; read it at the start of a session and keep it current when an item closes.
+
 ## Reporting
 
 Report the actual commit/branch and verification evidence, then list only material gaps or blockers. Keep status updates useful and avoid repeating a question or emitting a progress loop. A green check on one commit does not verify a later commit.
