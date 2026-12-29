@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
    nowrap chip 556 px wide on index.html and intelligence.html, and the documento.html header did not wrap.
    Pages are loaded without a session; the Supabase SDK request is aborted so pages that redirect to auth.html when
    the client answers stay on their own markup and are measured as served. */
-const pages = ['/index.html', '/intelligence.html', '/sources.html', '/ask.html', '/documento.html', '/pilot-chocolate.html', '/base.html'];
+const pages = ['/index.html', '/index.html#universo', '/intelligence.html', '/sources.html', '/ask.html', '/documento.html', '/pilot-chocolate.html', '/base.html'];
 
 for (const path of pages) {
   test(`${path}: no horizontal overflow at 390 px`, async ({ page }) => {
