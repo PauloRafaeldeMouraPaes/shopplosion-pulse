@@ -103,7 +103,7 @@
       if (!list.length) return { count: 0, level: null, items: [] };
       const level = LEVEL_ORDER.find(l => list.some(x => x.m.level === l));
       const items = list.slice().sort((a, b) => LEVEL_ORDER.indexOf(a.m.level) - LEVEL_ORDER.indexOf(b.m.level));
-      return { count: list.length, level, items: items.map(x => ({ id: String(x.e.id), level: x.m.level, period: String(x.e.periodo || '') })) };
+      return { count: list.length, level, items: items.map(x => ({ id: String(x.e.id), level: x.m.level, period: String(x.e.periodo || ''), fact: String(x.e.fato || ''), source: String(x.e.fonte || '') })) };
     };
     return QUESTIONS.map(question => {
       const hit = rows.filter(x => x.m.q.includes(question.key));

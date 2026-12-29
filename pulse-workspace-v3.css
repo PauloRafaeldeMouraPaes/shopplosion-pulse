@@ -167,7 +167,8 @@ body .pv4-next small{color:var(--on-brand)}
 .pv4-shopper-row>div>b{display:block;font-size:14px;line-height:20px}
 .pv4-shopper-row>div>span{display:block;font-size:12px;line-height:17px;color:var(--ink-2)}
 .pv4-shopper-cell{display:grid;gap:4px;justify-items:start}
-.pv4-shopper-cell b{font-size:13px;line-height:18px}
+.pv4-shopper-cell b{font-size:12px;line-height:16px;font-weight:600;color:var(--ink-2)}
+.pv4-shopper-fact{margin:0;font-size:15px;line-height:21px;font-weight:600;color:var(--ink-1);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pv4-shopper-cell small{display:none;font-family:var(--font-mono);font-size:11px;line-height:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .pv4-shopper-cell span{font-size:12px;line-height:17px;color:var(--ink-2)}
 .pv4-shopper-cell.empty b{color:var(--ink-3);font-weight:650}
