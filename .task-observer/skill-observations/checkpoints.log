@@ -43,3 +43,8 @@
 2026-12-28 20:54 [shopplosion-pulse] session-start scan: files=1 parsed=1 principles=0
 2026-12-29 00:22 [shopplosion-pulse] checkpoint: pilot cycle 2026-12-28 done (NFC-e, retail pages, review, rules); none logged; no user correction; open observation 0001 (weekly cycle does not check production workers) read, not acted on: log-and-defer, the task prompt names no worker check; incidents: Pão de Açúcar Lacta page rendered its not-found placeholder on first visit and the product on one second visit (async page data, recorded in the snapshot row, not a methodology observation)
 2026-12-29 00:40 [shopplosion-pulse] checkpoint: IBGE/ICVA step done (PMC em dia 2026-10; IPCA exit 3, 2026-11 publicado; ICVA exit 3, sem mês novo); PR #214 mesclado como 3fd593b, release e artefato idênticos (425 arquivos); none logged; no user correction; no incident; this line is local only (written after the merge, no further PR this run)
+2026-12-22 21:50 loaded task-observer — 0 open observations
+2026-12-25 08:47 loaded task-observer — 0 open observations
+2026-12-25 08:50 [shopplosion-pulse] checkpoint: none logged; no user correction; incident: worker 401 refined to PGRST303 on the gateway-minted token (platform side, already covered by observation 0001 for detection; the fix is a dashboard upgrade by the owner, not a skill or methodology issue)
+2026-12-29 13:19 loaded task-observer — 0 open observations
+2026-12-29 13:20 [shopplosion-pulse] checkpoint: none logged; no user correction; incident: workers recovered on 2026-12-29 09:49 UTC after the PGRST303 outage (platform side, detection gap already in observation 0001); handoff doc docs/PULSE_PENDENCIAS.md added for Claude Code sessions
