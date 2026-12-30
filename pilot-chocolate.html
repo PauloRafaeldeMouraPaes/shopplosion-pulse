@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pulse - Piloto Chocolate | Baseline de sinais</title>
+<title>Pulse: piloto de chocolate</title>
 <meta name="description" content="Primeiro baseline público do piloto Pulse para chocolate no Brasil, com evidências e limites de interpretação.">
 <meta name="theme-color" content="#f7f6f4">
 <meta name="color-scheme" content="light">
@@ -248,7 +248,7 @@ a:focus-visible { outline: 2px solid var(--brand-pulse-strong); outline-offset: 
 
 <section class="section" id="estado-atual" aria-live="polite">
 <h2>Estado atual do piloto</h2>
-<p class="sectionIntro">Gerado automaticamente das capturas e das regras do piloto (<code>pilot-chocolate-status.json</code>, escrito por <code>scripts/chocolate-pilot-autonomy.js</code> e conferido no CI). As auditorias de 04/11 e 28/10 abaixo ficam como histórico.</p>
+<p class="sectionIntro">Atualizado toda semana a partir das capturas públicas de preço e das regras do piloto. As auditorias de 04/11 e 28/10, mais abaixo, ficam como histórico.</p>
 <div id="estado-atual-body"><div class="limit">Carregando o estado atual.</div></div>
 <p class="sectionIntro"><a href="./app.html?view=precos#precos">Comparar preço por item, por fabricante e entre lojas: área logada</a></p>
 </section>
@@ -376,7 +376,7 @@ a:focus-visible { outline: 2px solid var(--brand-pulse-strong); outline-offset: 
     var caps = (d.nfce && d.nfce.captures) || []; var last = caps[caps.length - 1];
     var b = d.baseline || {}; var html = '';
     html += '<div class="live-grid">';
-    html += '<div class="live-kpi"><b>' + esc(BASE[b.state] || b.state) + '</b><span>Baseline: ' + fmt(b.weeks_with_capture) + ' de ' + fmt(b.weeks_required) + ' semanas com captura</span></div>';
+    html += '<div class="live-kpi"><b>' + esc(BASE[b.state] || b.state) + '</b><span>Linha de base: ' + fmt(b.weeks_with_capture) + ' semanas com captura (mínimo de ' + fmt(b.weeks_required) + ')</span></div>';
     if (last) {
       html += '<div class="live-kpi"><b>' + fmt(last.ean) + '</b><span>EAN com venda em ' + esc((last.municipalities || []).map(cidade).join(', ')) + '</span></div>';
       html += '<div class="live-kpi"><b>' + fmt(last.stores) + '</b><span>Lojas com venda registrada</span></div>';
@@ -385,10 +385,10 @@ a:focus-visible { outline: 2px solid var(--brand-pulse-strong); outline-offset: 
     html += '</div>';
     if (last) {
       html += '<div class="limit"><strong>Preço praticado com EAN:</strong> ' + esc(d.nfce.source) + '; ' + esc(d.nfce.scope) + '. Última captura em ' + dia(last.capture_date) + ': ' + fmt(last.observations) + ' observações. Mostra preço de venda real por código de barras e loja; não mede volume, participação nem o Brasil.' + parcial(last) + '</div>';
-      var top = d.nfce.latest_top_ean_by_stores || [];
+      var top = d.nfce.latest_price_by_weight_band || [];
       if (top.length) {
-        html += '<div class="live-table-wrap"><table class="live-table"><caption class="metric" style="caption-side:top;text-align:left">EAN vendidos em mais lojas na última captura</caption><thead><tr><th>Descrição na nota</th><th class="wide">EAN</th><th class="num">Lojas</th><th class="num">Mediana</th><th class="num wide">Mín.</th><th class="num wide">Máx.</th></tr></thead><tbody>';
-        top.forEach(function (t) { html += '<tr><td>' + esc(t.description) + '</td><td class="wide">' + esc(t.gtin) + '</td><td class="num">' + fmt(t.stores) + '</td><td class="num">' + brl(t.median_unit_price_brl) + '</td><td class="num wide">' + brl(t.min_unit_price_brl) + '</td><td class="num wide">' + brl(t.max_unit_price_brl) + '</td></tr>'; });
+        html += '<div class="live-table-wrap"><table class="live-table"><caption class="metric" style="caption-side:top;text-align:left">Preço praticado por faixa de peso na última captura. Sem marca: a comparação por marca fica na área logada.</caption><thead><tr><th>Peso na nota</th><th class="num">EAN</th><th class="num wide">Vendas lidas</th><th class="num">Mediana</th><th class="num">Por 100 g</th></tr></thead><tbody>';
+        top.forEach(function (t) { html += '<tr><td>' + esc(t.band) + '</td><td class="num">' + fmt(t.ean) + '</td><td class="num wide">' + fmt(t.observations) + '</td><td class="num">' + brl(t.median_unit_price_brl) + '</td><td class="num">' + brl(t.median_price_per_100g_brl) + '</td></tr>'; });
         html += '</tbody></table></div>';
       }
     }

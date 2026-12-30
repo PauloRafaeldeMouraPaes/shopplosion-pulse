@@ -49,3 +49,6 @@
 2026-12-29 13:19 loaded task-observer — 0 open observations
 2026-12-29 13:20 [shopplosion-pulse] checkpoint: none logged; no user correction; incident: workers recovered on 2026-12-29 09:49 UTC after the PGRST303 outage (platform side, detection gap already in observation 0001); handoff doc docs/PULSE_PENDENCIAS.md added for Claude Code sessions
 2026-12-29 13:28 loaded task-observer — 0 open observations
+2026-12-29 14:01 [shopplosion-pulse] checkpoint: none logged; user corrections: owner asked for more autonomy, product and front-end focus, evaluator agents and before/after screenshots on every improvement (recorded as an owner rule in AGENTS.md, Product first, not an observation because it is a project rule now enforced in the instructions file); incidents: evaluator agents found the Universo evidence load bug and other front-end defects, fixed in PRs #217 and #218 with tests
+2026-12-30 09:04 loaded task-observer — 0 open observations
+2026-12-30 09:10 [shopplosion-pulse] checkpoint: none logged; no user correction; incident: found that the signed-in brand price index and raw captures are publicly served because the repository and site are public (UI-only gate); decision escalated to the owner, not an observation because it is a product/data-hosting decision, not a skill or workflow gap

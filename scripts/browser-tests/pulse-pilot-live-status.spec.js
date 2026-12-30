@@ -10,13 +10,20 @@ test('pilot-chocolate.html: Estado atual mostra os números do arquivo de estado
   await page.goto('/pilot-chocolate.html');
   const section = page.locator('#estado-atual');
   await expect(section.locator('.live-grid')).toBeVisible();
-  await expect(section).toContainText(`${d.baseline.weeks_with_capture} de ${d.baseline.weeks_required} semanas`);
+  await expect(section).toContainText(`${d.baseline.weeks_with_capture} semanas com captura (mínimo de ${d.baseline.weeks_required})`);
+  await expect(section).not.toContainText(/\.json|scripts\/|\bCI\b/);
   const last = d.nfce.captures[d.nfce.captures.length - 1];
   if (last) {
     await expect(section).toContainText(last.ean.toLocaleString('pt-BR'));
     await expect(section).toContainText(last.stores.toLocaleString('pt-BR'));
-    await expect(section.locator('.live-table tbody tr')).toHaveCount(d.nfce.latest_top_ean_by_stores.length);
-    await expect(section.locator('.live-table tbody tr').first()).toContainText(d.nfce.latest_top_ean_by_stores[0].description);
+    // Public page: price by weight band, never a brand or a barcode (owner, 2026-12-30: the legally safer option).
+    expect(d.nfce.latest_top_ean_by_stores).toBeUndefined();
+    await expect(section.locator('.live-table tbody tr')).toHaveCount(d.nfce.latest_price_by_weight_band.length);
+    await expect(section.locator('.live-table tbody tr').first()).toContainText(d.nfce.latest_price_by_weight_band[0].band);
+    const text = await section.innerText();
+    expect(text).not.toMatch(/\b\d{8}(\d{5})?\b/);
+    const prices = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'pilot-chocolate-prices.json'), 'utf8'));
+    for (const b of new Set(prices.items.map((i) => i.brand).filter(Boolean))) expect(text.toUpperCase()).not.toContain(b.toUpperCase());
   }
   await expect(section).toContainText(d.exception_queue.length ? 'Fila de exceções:' : 'Fila de exceções: vazia');
   await expect(section).not.toContainText('preliminary_only');
