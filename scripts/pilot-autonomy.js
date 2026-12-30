@@ -260,14 +260,20 @@ const status = [
 const median = xs => { const a = xs.filter(Number.isFinite).sort((x, y) => x - y); if (!a.length) return null; const m = Math.floor(a.length / 2); return Math.round((a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) * 100) / 100; };
 const nfceSummary = nfce.map(c => ({ capture_date: c.day, week_of: c.monday, observations: c.rows, ean: c.eans, stores: c.stores, municipalities: c.places,
   median_unit_price_brl: median(c.records.map(r => parseFloat(r.valor_unitario_brl))), terms: c.terms }));
-let topEan = [];
+// Public page: price by weight band, no brand and no barcode (owner, 2026-12-30). Brand-level detail stays in the price index.
+const { inferGrams } = require("./lib/pilot-price-index.js");
+const WEIGHT_BANDS = [[0, 25, "até 25 g"], [25, 60, "26 a 60 g"], [60, 120, "61 a 120 g"], [120, 250, "121 a 250 g"], [250, Infinity, "acima de 250 g"]];
+let weightBands = [];
 if (nfceLast) {
-  const by = new Map();
-  for (const r of nfceLast.records) { if (!r.gtin) continue; const g = by.get(r.gtin) || { gtin: r.gtin, stores: new Set(), prices: [], names: new Map() };
-    g.stores.add(r.inscricao_estadual || `${r.loja}|${r.endereco}`); g.prices.push(parseFloat(r.valor_unitario_brl)); g.names.set(r.descricao_nfce, (g.names.get(r.descricao_nfce) || 0) + 1); by.set(r.gtin, g); }
-  topEan = [...by.values()].sort((a, b) => b.stores.size - a.stores.size || a.gtin.localeCompare(b.gtin)).slice(0, 12).map(g => ({
-    gtin: g.gtin, description: [...g.names.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0], stores: g.stores.size,
-    median_unit_price_brl: median(g.prices), min_unit_price_brl: Math.min(...g.prices.filter(Number.isFinite)), max_unit_price_brl: Math.max(...g.prices.filter(Number.isFinite)) }));
+  const gramsByEan = new Map();
+  for (const r of nfceLast.records) { if (!r.gtin) continue; const g = inferGrams(r.descricao_nfce); if (g === null) continue; const m = gramsByEan.get(r.gtin) || new Map(); m.set(g, (m.get(g) || 0) + 1); gramsByEan.set(r.gtin, m); }
+  const gramsOf = gtin => { const m = gramsByEan.get(gtin); return m ? [...m.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0] : null; };
+  weightBands = WEIGHT_BANDS.map(([lo, hi, band]) => {
+    const rows = nfceLast.records.filter(r => { const g = r.gtin ? gramsOf(r.gtin) : null; return g !== null && g > lo && g <= hi; });
+    const prices = rows.map(r => parseFloat(r.valor_unitario_brl)).filter(Number.isFinite);
+    const per100 = rows.map(r => parseFloat(r.valor_unitario_brl) / gramsOf(r.gtin) * 100).filter(Number.isFinite);
+    return { band, ean: new Set(rows.map(r => r.gtin)).size, observations: prices.length, median_unit_price_brl: median(prices), median_price_per_100g_brl: median(per100) };
+  }).filter(b => b.observations > 0);
 }
 const pilotStatus = {
   generated_by: SCRIPT, pilot: { key: PILOT.key, label: PILOT.label }, rules: RULES_VERSION,
@@ -275,7 +281,7 @@ const pilotStatus = {
   trends_slots: slotCounts, review_decisions: decisionCounts,
   retail_pages: { listings: retailListings, retailers: retailers.size, with_ean: retailWithEan, reproduced: retailReproduced },
   nfce: { source: PILOT.nfce.source, scope: PILOT.nfce.scope, captures: nfceSummary,
-    latest_top_ean_by_stores: topEan },
+    latest_price_by_weight_band: weightBands },
   exception_queue: exceptions.filter(e => !/status (page|file) is stale/.test(e.what)).map(e => ({ where: e.where, what: e.what })),
 };
 const pilotStatusText = JSON.stringify(pilotStatus, null, 1) + "\n";

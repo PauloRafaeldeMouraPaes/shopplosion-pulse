@@ -1,4 +1,4 @@
-# Pulse: estado e pendências (atualizado em 29/12/2026)
+# Pulse: estado e pendências (atualizado em 30/12/2026)
 
 Cópia no repositório do documento do projeto claude.ai `claude/pulse-pendencias-2026-12.md`, para sessões do Claude Code que não leem os documentos do projeto. Os relatórios do ciclo semanal continuam no projeto claude.ai (`claude/pulse-ciclo-semanal-AAAA-MM-DD.md`).
 
@@ -27,6 +27,7 @@ Cópia no repositório do documento do projeto claude.ai `claude/pulse-pendencia
    - Abrir `https://ppfuygnpgywfpiqxsfys.supabase.co/functions/v1/pulse-external-source-worker/ml/start` e autorizar.
 2. Decisões em aberto:
    - Fechar o rascunho #80 mantendo a branch.
+   - Exposição de dados com marca (30/12): a página pública do piloto já não mostra marca nem código de barras (preço por faixa de peso). Mas o repositório é público e o site publica o repositório inteiro, então as capturas brutas do kit (descrição com marca, EAN, loja) e o índice de preços por marca da área logada (`pilot-chocolate-prices.json`) continuam acessíveis a qualquer pessoa; o login esconde só a tela. Opções sem custo: (a) repositório privado e site hospedado na Netlify, que já está ligada ao repositório; (b) mover capturas brutas e índice por marca para armazenamento privado no Supabase, servido só com sessão (mudança de banco, exige homologação no staging). Decisão do Paulo, de preferência depois do parecer jurídico.
    - Teste q01 do ranking público: manter o item de janeiro como esperado, ou priorizar o período citado na pergunta (mudança de lógica em `ask.html` e no Ask AI, com deploy guardado).
 
 Nenhum valor de segredo passa pelo chat.
